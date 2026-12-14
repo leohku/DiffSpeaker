@@ -1,14 +1,14 @@
 NAME: diffspeaker_wav2vec2_arfriend_arkit_fine_base # Experiment name
 DEBUG: False # Debug mode
 ACCELERATOR: 'gpu' # Devices optioncal: “cpu”, “gpu”, “tpu”, “ipu”, “hpu”, “mps, “auto”
-DEVICE: [1] # Index of gpus eg. [0] or [0,1,2,3]
+DEVICE: [0,1] # Index of gpus eg. [0] or [0,1,2,3]
 
 # Training configuration
 TRAIN:
   #---------------------------------
   DATASETS: ['arfriend_arkit'] # Training datasets
   NUM_WORKERS: 4 # Number of workers
-  BATCH_SIZE: 2 # Size of batches (from 4)
+  BATCH_SIZE: 4 # Size of batches (from 4)
   START_EPOCH: 0 # Start epochMMOTIONENCODER
   END_EPOCH: 9000 # End epoch
   # RESUME: experiments/arfriend_arkit/diffusion_bias_arkit/diffspeaker_wav2vec2_arfriend_arkit_fine_base # Resume training from this path
@@ -83,7 +83,7 @@ DEMO:
 
 # Logger configuration
 LOGGER:
-  SACE_CHECKPOINT_EPOCH: 10 # 20
+  SACE_CHECKPOINT_EPOCH: 50 # 20
   LOG_EVERY_STEPS: 100
   VAL_EVERY_STEPS: 100000 # 200
   TENSORBOARD: True

@@ -25,15 +25,15 @@ def load_data(args):
         result["audio"] = input_values
         result["name"] = file.replace(".wav", "")
         result["path"] = os.path.abspath(wav_path)
-        vertice_path = os.path.join(root_dir, vertice_dir, file.replace("wav", "npy"))
-        if not os.path.exists(vertice_path):
-            print("No vertices exist for " + file)
-            return None
-        else:
+        # vertice_path = os.path.join(root_dir, vertice_dir, file.replace("wav", "npy"))
+        # if not os.path.exists(vertice_path):
+        #     print("No vertices exist for " + file)
+        #     return None
+        # else:
             # result["vertice_path"] = vertice_path
             # result["vertice"] = np.load(vertice_path,allow_pickle=True)
-            print("Data loaded for " + file)
-            return (key, result)
+        print("Data loaded for " + file)
+        return (key, result)
 
 class ARFriendARKitDataModule(BASEDataModule):
     def __init__(self,
@@ -128,6 +128,9 @@ class ARFriendARKitDataModule(BASEDataModule):
                 new_v["segment"] = i
                 new_v["name"] = name
                 new_v["vertice_path"] = f"/dev/shm/arkit_npy_{seconds}seg/{name}-{str(i)}.npy"
+                if not os.path.exists(new_v["vertice_path"]):
+                    print(f"Vertice file {new_v['vertice_path']} does not exist")
+                    continue
                 new_v["path"] = orig_v["path"]
                 if (i+1) * 16000 * seconds <= audio_ticks:
                     new_v["audio"] = orig_v["audio"][i * 16000 * seconds : (i+1) * 16000 * seconds]

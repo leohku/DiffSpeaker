@@ -14,11 +14,11 @@ export CUDA_VISIBLE_DEVICES=0
 # --example /data3/leoho/arfriend-diffspeaker/wav/20231208_005Richard_158.wav \
 # --example /data3/leoho/arfriend-diffspeaker/wav/20231119_001Sky_068.wav \
 
-EPOCH_NUMBER=3429
+EPOCH_NUMBER=1699
 
 python demo_arfriend_arkit.py \
     --cfg configs/diffusion/arfriend_arkit/diffspeaker_wav2vec2_arfriend_arkit_fine_base.yaml \
     --cfg_assets configs/assets/arfriend_arkit.yaml \
-    --example /data3/leoho/arfriend-diffspeaker/wav/20231119_001Sky_068.wav \
-    --checkpoint experiments/arfriend_arkit/diffusion_bias_arkit/diffspeaker_wav2vec2_arfriend_arkit_fine_base_cont/checkpoints/epoch=${EPOCH_NUMBER}.ckpt \
-    --id 001Sky
+    --example datasets/arfriend/wav/20231126_003Alan_211.wav \
+    --checkpoint experiments/arfriend_arkit/diffusion_bias_arkit/diffspeaker_wav2vec2_arfriend_arkit_fine_base/checkpoints/epoch=${EPOCH_NUMBER}.ckpt \
+    --id 003Alan
